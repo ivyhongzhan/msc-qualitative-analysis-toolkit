@@ -18,8 +18,22 @@ from pathlib import Path
 
 CODEBOOK_COLUMNS = ("code_id", "theme", "definition")
 ANNOTATION_COLUMNS = ("interview_id", "segment_id", "platform", "code_id")
-TOKEN = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{1,31}$")
-PLATFORMS = {"WeChat", "Weibo", "Twitter", "Multiple", "Unspecified"}
+TOKEN = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{1,63}$")
+PLATFORMS = {
+    "Xiaohongshu",
+    "Zhihu",
+    "Bilibili",
+    "Douyin",
+    "Weibo",
+    "WeChat",
+    "Reddit",
+    "TheStudentRoom",
+    "InstitutionalPortal",
+    "InstitutionalStaff",
+    "PeerNetwork",
+    "Multiple",
+    "Unspecified",
+}
 
 
 class DataValidationError(ValueError):

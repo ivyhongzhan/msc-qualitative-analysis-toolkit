@@ -1,5 +1,12 @@
 code_id,theme,definition
-C01,Cross-platform communication,Illustrative tag for discussing communication practices across services.
-C02,Language and participation,Illustrative tag for barriers or affordances associated with language.
-C03,Information credibility,Illustrative tag for describing information-evaluation practices.
-C04,Platform norms and controls,Illustrative tag for perceived differences in platform norms.
+A1_Opportunity_Discovery,Source_Allocation,"Using Chinese-language social platforms (Xiaohongshu, Zhihu, Bilibili, Douyin) to discover opportunities, activities, suppliers, or experiential vocabulary."
+A2_Commercial_Screening,Source_Allocation,"Inspecting profiles and comments for promotional cues (ruanguang / yinliu) and separating usable overview details from recommended commercial providers."
+A3_Formal_Thresholds,Source_Allocation,"Consulting university webpages, handbooks, or UK public portals (GOV.UK, NHS, HMRC, DVSA, council pages) to check eligibility thresholds, fees, or deadlines."
+A4_Institutional_Exchange,Source_Allocation,"Contacting coordinators, administrators, supervisors, technicians, or frontline staff when formal guidance leaves an individual case ambiguous or contested."
+B1_Terminology_Broad_Vernacular,Repair_Work,"Repairing searches where a broad vernacular Chinese term collapses distinct institutional procedures (e.g., Basic vs. Enhanced DBS; fiber vs. CO2 laser)."
+B2_Terminology_Literal_Translation,Repair_Work,"Repairing searches where a literal English translation fails to match official institutional vocabulary (e.g., COSHH, burden of proof, repeat prescription, Travel Grant)."
+B3_Scope_Restoration,Repair_Work,"Restoring missing temporal, jurisdictional, institutional, or document-type conditions detached from a circulated claim."
+B4_Provenance_and_Repetition,Repair_Work,"Evaluating claims repeated across multiple channels—either mistaking single-origin reposts for independent support or recognizing identical copy."
+C1_Peer_Contributions,Peer_Articulation,"Peers supplying local process diagnostics, primary evidence locations, draft reviews, language/navigation brokering, or downstream practical resources."
+C2_Social_Costs_of_Verification,Peer_Articulation,"Withholding or hesitating over interpersonal checking due to competence exposure, relational imposition on busy peers, or competitive disclosure."
+C3_Lowering_Request_Exposure,Peer_Articulation,"Making a question easier to ask via external-object framing, approaching a non-competing senior/graduate privately, or showing visible prior effort."

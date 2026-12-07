@@ -1,5 +1,12 @@
 code_id,theme,distinct_segments
-C01,Cross-platform communication,3
-C02,Language and participation,2
-C03,Information credibility,3
-C04,Platform norms and controls,2
+A1_Opportunity_Discovery,Source_Allocation,1
+A2_Commercial_Screening,Source_Allocation,1
+A3_Formal_Thresholds,Source_Allocation,1
+A4_Institutional_Exchange,Source_Allocation,1
+B1_Terminology_Broad_Vernacular,Repair_Work,1
+B2_Terminology_Literal_Translation,Repair_Work,1
+B3_Scope_Restoration,Repair_Work,1
+B4_Provenance_and_Repetition,Repair_Work,1
+C1_Peer_Contributions,Peer_Articulation,2
+C2_Social_Costs_of_Verification,Peer_Articulation,1
+C3_Lowering_Request_Exposure,Peer_Articulation,1

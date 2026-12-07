@@ -1,42 +1,42 @@
 # Qualitative coding: validation and descriptive summary
 
-**Dataset:** Synthetic example
+**Dataset:** Articulation work codebook (synthetic illustration)
 
-**Units:** 4 interview IDs · 8 distinct segments · 10 assignments · 4 codes.
+**Units:** 4 interview IDs · 7 distinct segments · 12 assignments · 11 codes.
 
 ## Theme coverage
 
 | Theme | Interview IDs | Segments |
 |---|---:|---:|
-| Cross-platform communication | 3 | 3 |
-| Information credibility | 3 | 3 |
-| Language and participation | 2 | 2 |
-| Platform norms and controls | 2 | 2 |
+| Peer_Articulation | 2 | 2 |
+| Repair_Work | 3 | 3 |
+| Source_Allocation | 2 | 3 |
 
 ## Platform × theme (coded-segment counts)
 
 | Platform tag | Theme | Segments |
 |---|---|---:|
-| Multiple | Cross-platform communication | 1 |
-| Multiple | Information credibility | 1 |
-| Multiple | Language and participation | 0 |
-| Multiple | Platform norms and controls | 0 |
-| Twitter | Cross-platform communication | 0 |
-| Twitter | Information credibility | 1 |
-| Twitter | Language and participation | 2 |
-| Twitter | Platform norms and controls | 0 |
-| Unspecified | Cross-platform communication | 0 |
-| Unspecified | Information credibility | 1 |
-| Unspecified | Language and participation | 0 |
-| Unspecified | Platform norms and controls | 0 |
-| WeChat | Cross-platform communication | 2 |
-| WeChat | Information credibility | 0 |
-| WeChat | Language and participation | 0 |
-| WeChat | Platform norms and controls | 0 |
-| Weibo | Cross-platform communication | 0 |
-| Weibo | Information credibility | 0 |
-| Weibo | Language and participation | 0 |
-| Weibo | Platform norms and controls | 2 |
+| InstitutionalPortal | Peer_Articulation | 0 |
+| InstitutionalPortal | Repair_Work | 1 |
+| InstitutionalPortal | Source_Allocation | 1 |
+| InstitutionalStaff | Peer_Articulation | 0 |
+| InstitutionalStaff | Repair_Work | 0 |
+| InstitutionalStaff | Source_Allocation | 1 |
+| Multiple | Peer_Articulation | 0 |
+| Multiple | Repair_Work | 1 |
+| Multiple | Source_Allocation | 0 |
+| PeerNetwork | Peer_Articulation | 1 |
+| PeerNetwork | Repair_Work | 0 |
+| PeerNetwork | Source_Allocation | 0 |
+| WeChat | Peer_Articulation | 1 |
+| WeChat | Repair_Work | 0 |
+| WeChat | Source_Allocation | 0 |
+| Xiaohongshu | Peer_Articulation | 0 |
+| Xiaohongshu | Repair_Work | 0 |
+| Xiaohongshu | Source_Allocation | 1 |
+| Zhihu | Peer_Articulation | 0 |
+| Zhihu | Repair_Work | 1 |
+| Zhihu | Source_Allocation | 0 |
 
 ## Interpretation
 
@@ -50,5 +50,5 @@
 
 ## SHA-256 inputs
 
-- Codebook: `ddd0abab293eff9ee2ed09a4bd2abe5341d8469f8dd6400c454df0e065b73353`
-- Coding matrix: `ac5763f821b3fa5287bff9064eae1f298a8feffd08acdacd29b5dd6c1b95e3fb`
+- Codebook: `e495ca0409f5bdf632c9d409db387c4e162711c8aaa4ca7cc55da7a97354b452`
+- Coding matrix: `4e7b4e9fc2f5518c6f87d5583df79fe1f72798ad34ebafeb03c74f904f988c6b`

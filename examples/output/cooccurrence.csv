@@ -1,7 +1,4 @@
 theme_a,theme_b,distinct_segments
-Cross-platform communication,Information credibility,1
-Cross-platform communication,Language and participation,0
-Cross-platform communication,Platform norms and controls,0
-Information credibility,Language and participation,1
-Information credibility,Platform norms and controls,0
-Language and participation,Platform norms and controls,0
+Peer_Articulation,Repair_Work,0
+Peer_Articulation,Source_Allocation,0
+Repair_Work,Source_Allocation,1

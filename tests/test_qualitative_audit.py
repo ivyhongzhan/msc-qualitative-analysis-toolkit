@@ -29,12 +29,11 @@ class QualitativeAnalysisTests(unittest.TestCase):
     def test_distinct_denominators(self):
         result = mod.analyze(self.codebook, self.coding)
         self.assertEqual(result["denominators"], {
-            "distinct_interviews": 4, "distinct_segments": 8,
-            "code_assignments": 10, "codebook_codes": 4
+            "distinct_interviews": 4, "distinct_segments": 7,
+            "code_assignments": 12, "codebook_codes": 11
         })
-        # Two example segments have two codes and appear in two theme counts.
-        self.assertEqual(sum(item["distinct_segments"] for item in result["themes"]), 10)
-        self.assertEqual(sum(item["distinct_segments"] for item in result["platform_tags"]), 8)
+        self.assertEqual(sum(item["distinct_segments"] for item in result["themes"]), 8)
+        self.assertEqual(sum(item["distinct_segments"] for item in result["platform_tags"]), 7)
 
     def test_sha256_provenance_is_deterministic(self):
         self.assertEqual(mod.analyze(self.codebook, self.coding), mod.analyze(self.codebook, self.coding))
@@ -56,47 +55,47 @@ class QualitativeAnalysisTests(unittest.TestCase):
 
     def test_cooccurrence_is_segment_level(self):
         result = mod.analyze(self.codebook, self.coding)
-        pairs = {(item['theme_a'], item['theme_b']):item['distinct_segments'] for item in result['theme_cooccurrence']}
-        self.assertEqual(pairs[("Information credibility", "Language and participation")], 1)
-        self.assertEqual(pairs[("Cross-platform communication", "Information credibility")], 1)
+        pairs = {(item["theme_a"], item["theme_b"]): item["distinct_segments"] for item in result["theme_cooccurrence"]}
+        self.assertEqual(pairs[("Repair_Work", "Source_Allocation")], 1)
+        self.assertEqual(pairs[("Peer_Articulation", "Source_Allocation")], 0)
 
     def test_no_transcript_or_unexpected_column(self):
         p = self.csv_file([*mod.ANNOTATION_COLUMNS, "quotation"],
-                          [["SYN01", "SEG01", "Twitter", "C01", "PRIVATE TEXT"]])
+                          [["SYN01", "EP01", "Xiaohongshu", "A1_Opportunity_Discovery", "PRIVATE TEXT"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 
     def test_duplicate_assignment_rejected(self):
         p = self.csv_file(mod.ANNOTATION_COLUMNS, [
-            ["SYN01", "SEG01", "Twitter", "C01"],
-            ["SYN01", "SEG01", "Twitter", "C01"]])
+            ["SYN01", "EP01", "Xiaohongshu", "A1_Opportunity_Discovery"],
+            ["SYN01", "EP01", "Xiaohongshu", "A1_Opportunity_Discovery"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 
     def test_conflicting_platform_tags_rejected(self):
         p = self.csv_file(mod.ANNOTATION_COLUMNS, [
-            ["SYN01", "SEG01", "Twitter", "C01"],
-            ["SYN01", "SEG01", "WeChat", "C02"]])
+            ["SYN01", "EP01", "Xiaohongshu", "A1_Opportunity_Discovery"],
+            ["SYN01", "EP01", "WeChat", "A2_Commercial_Screening"]])
         with self.assertRaisesRegex(mod.DataValidationError, "conflicting platform"):
             mod.analyze(self.codebook, p)
 
     def test_unknown_code_rejected(self):
-        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "SEG01", "Twitter", "UNKNOWN"]])
+        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "EP01", "Xiaohongshu", "UNKNOWN"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 
     def test_invalid_platform_rejected(self):
-        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "SEG01", "Other", "C01"]])
+        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "EP01", "Other", "A1_Opportunity_Discovery"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 
     def test_email_as_id_rejected(self):
-        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["x@example.test", "SEG01", "Twitter", "C01"]])
+        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["x@example.test", "EP01", "Xiaohongshu", "A1_Opportunity_Discovery"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 
     def test_missing_value_rejected(self):
-        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "SEG01", "", "C01"]])
+        p = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "EP01", "", "A1_Opportunity_Discovery"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 
@@ -107,13 +106,13 @@ class QualitativeAnalysisTests(unittest.TestCase):
 
     def test_svg_escapes_theme_names(self):
         p = self.csv_file(mod.CODEBOOK_COLUMNS, [["C01", "Trust & <Other>", "def"]])
-        q = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "SEG01", "Twitter", "C01"]])
+        q = self.csv_file(mod.ANNOTATION_COLUMNS, [["SYN01", "EP01", "Xiaohongshu", "C01"]])
         chart = mod.svg_chart(mod.analyze(p, q))
         self.assertIn("Trust &amp; &lt;Other&gt;", chart)
         self.assertNotIn("<Other>", chart)
 
     def test_empty_and_extra_csv_columns_rejected(self):
-        p = self.csv_file(["interview_id", "segment_id", "code_id"], [["SYN01", "SEG01", "C01"]])
+        p = self.csv_file(["interview_id", "segment_id", "code_id"], [["SYN01", "EP01", "A1_Opportunity_Discovery"]])
         with self.assertRaises(mod.DataValidationError):
             mod.analyze(self.codebook, p)
 

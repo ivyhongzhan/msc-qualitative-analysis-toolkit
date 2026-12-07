@@ -1,47 +1,59 @@
-# Cross-Platform Information Practices — Qualitative Analysis Toolkit
+# Qualitative Coding & Episode Matrix Validation Toolkit
 
 ![CI](https://github.com/ivyhongzhan/msc-qualitative-analysis-toolkit/actions/workflows/test.yml/badge.svg)
 
-A **2026 Python tool** that validates codebooks and coded segments, then generates descriptive summaries and platform-by-theme tables. It uses only the Python standard library and includes a fully fictional example.
+A zero-dependency **Python validation and descriptive-summary utility** for structured qualitative codebooks and episode/segment coding exports.
+
+**Hong Zhan** · Independent Researcher ([ORCID: 0009-0002-1862-0913](https://orcid.org/0009-0002-1862-0913))
+
+- **Companion empirical replication package (S1–S5 matrices)**: https://github.com/ivyhongzhan/university-policy-articulation-work
+- **Project page**: https://ivyhongzhan.github.io/research/masters/
+
+---
 
 ## Research context
 
-For my **2023 MSc dissertation at the University of York**, I designed and conducted **15 semi-structured interviews** with Chinese students in the UK. I transcribed and translated the materials and used NVivo for thematic analysis. The study examined cross-platform communication, information credibility, and cultural belonging.
+This toolkit accompanies the empirical qualitative study ***Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students*** (sole-author manuscript under review at *Proceedings of the ACM on Human-Computer Interaction*, CSCW).
 
-The dissertation was titled *Differences between the Use of Social Media by Chinese Students in the UK and Their Home Country's Mainstream Media Culture*. This later tool checks structured coding metadata; it is not the dissertation's original code and does not reproduce its findings. Original interviews, coded data, and analysis files are not distributed here.
+Based on **15 semi-structured Mandarin interviews** (~60 minutes each, conducted between February and September 2023) with full-time Chinese students at one UK university (11 one-year master's students and 4 undergraduates), the empirical study analyzed **55 first-hand information episodes** and **13 secondhand cautionary accounts** in NVivo alongside a structured episode matrix.
 
-## Input data
+- **Empirical study artifacts (de-identified matrices S1–S5)**—including the bilingual interview guide, the 15-participant overview (`P01`–`P15`), the full thematic coding framework (`Credibility`, `Personal applicability`, `Actionability`), the 55 first-hand episodes matrix, and the 13 cautionary accounts matrix—are archived in [`university-policy-articulation-work`](https://github.com/ivyhongzhan/university-policy-articulation-work).
+- **This repository (`msc-qualitative-analysis-toolkit`)** provides a deterministic Python standard-library audit tool that validates structured codebook and episode/segment assignment CSVs against schema errors, duplicate assignments, unknown codes, conflicting source tags, and accidental raw-transcript columns, then outputs distinct interview/episode coverage tables and an accessible SVG summary chart. The bundled `examples/` directory uses a **synthetic illustration** modeled on the study's three primary code families (`Source_Allocation`, `Repair_Work`, `Peer_Articulation`) and source categories (`Xiaohongshu`, `Zhihu`, `Bilibili`, `Douyin`, `Weibo`, `WeChat`, `Reddit`, `TheStudentRoom`, `InstitutionalPortal`, `InstitutionalStaff`, `PeerNetwork`).
 
-Two simple CSV tables, suitable for structured coding metadata:
+---
+
+## Input schema
+
+Two strict CSV tables for structured coding metadata (with no free-text transcript columns):
 
 | File | Required columns | Meaning |
 |---|---|---|
-| `illustrative_codebook.csv` | `code_id,theme,definition` | Defines each code and its parent theme |
-| `synthetic_coded_segments.csv` | `interview_id,segment_id,platform,code_id` | Assigns one code to one segment in one interview |
+| `illustrative_codebook.csv` | `code_id,theme,definition` | Defines each code (`A1`–`C3`) and its parent code family (`Source_Allocation`, `Repair_Work`, `Peer_Articulation`) |
+| `synthetic_coded_segments.csv` | `interview_id,segment_id,platform,code_id` | Assigns one code to one episode/segment within a pseudonymous interview |
 
-The included example contains **four fictional interview IDs, eight fictional coded segments, and ten code assignments**. It does not include interview excerpts or identifiable participants. The example themes reflect the research areas summarized in the CV, not reported thesis frequency estimates.
+The included synthetic illustration contains **4 synthetic interview IDs (`SYN01`–`SYN04`), 7 synthetic episodes (`EP01`–`EP02`), 12 code assignments, and 11 code definitions** mirroring the study's coding tree. For the real de-identified empirical matrices (`55` first-hand episodes across `P01`–`P15` and `13` cautionary accounts), see [`university-policy-articulation-work`](https://github.com/ivyhongzhan/university-policy-articulation-work).
 
-A segment can have multiple codes, and different codes can belong to the same theme. The platform field is a **segment annotation**, not proof of participant usage, demographic behavior or platform popularity.
+---
 
 ## Run
 
-Python 3.10+; no external packages, API keys or downloads.
+Requires Python 3.10+; uses only the Python standard library (no external packages, API keys, or downloads).
 
 ```bash
 python3 qualitative_audit.py \
   --codebook examples/illustrative_codebook.csv \
   --coding examples/synthetic_coded_segments.csv \
-  --output outputs \
-  --label "Synthetic example"
+  --output examples/output \
+  --label "Articulation work codebook (synthetic illustration)"
 ```
 
 Generated files:
 
-- `summary.json` and `summary.md` — denominators, source hashes and interpretive limits.
-- `themes.csv` and `codes.csv` — distinct interview/segment counts.
-- `platform_theme.csv` — platform-tag × theme summary.
-- `cooccurrence.csv` — segment-level theme co-occurrences.
-- `theme_coverage.svg` — accessible, self-contained vector chart.
+- `summary.json` and `summary.md` — distinct interview/segment denominators, input SHA-256 hashes, and interpretive boundaries.
+- `themes.csv` and `codes.csv` — distinct interview and episode/segment coverage counts across `Source_Allocation`, `Repair_Work`, and `Peer_Articulation`.
+- `platform_theme.csv` — source/channel tag × code-family matrix.
+- `cooccurrence.csv` — segment-level code-family co-occurrences.
+- `theme_coverage.svg` — self-contained accessible vector chart.
 
 [View the generated illustrative chart](examples/output/theme_coverage.svg) · [Read the example summary](examples/output/summary.md)
 
@@ -53,37 +65,26 @@ Generated files:
 python3 -m unittest discover -s tests -v
 ```
 
-The test suite checks unique unit counts, multi-code segments, consistent platform tags, unknown and duplicate codes, schema validation, empty fields, restricted identifiers, output determinism, text escaping and input SHA-256 hashes. CI runs these tests on Python 3.12 and reproduces the synthetic example.
+The test suite verifies distinct unit denominators, multi-code episodes, consistent source tags, unknown and duplicate codes, strict column validation (rejecting unexpected quotation/transcript columns), empty fields, restricted identifiers, output determinism, SVG escaping, and SHA-256 input provenance.
+
+---
 
 ## Project layout
 
 ```text
-qualitative_audit.py                 validation, counting, and report generation
-examples/illustrative_codebook.csv   fictional code definitions
-examples/synthetic_coded_segments.csv fictional annotations (no interview excerpts)
-examples/output/                    checked-in outputs from the synthetic example
-tests/                               standard-library unittest suite
-.github/workflows/test.yml           test and example-reproduction CI
+qualitative_audit.py                  validation, unit counting, and report generation
+examples/illustrative_codebook.csv    11 code definitions across Source_Allocation, Repair_Work, Peer_Articulation
+examples/synthetic_coded_segments.csv synthetic episode annotations (no verbatim interview text)
+examples/output/                      checked-in deterministic outputs from the synthetic illustration
+tests/test_qualitative_audit.py       standard-library unittest suite
+.github/workflows/test.yml            automated CI test and reproduction check
 ```
 
-## Analytic specification
+---
 
-**Unit definitions.** An `interview_id` identifies a pseudonymous interview; `(interview_id, segment_id)` identifies a distinct segment; a code assignment is a `(interview_id, segment_id, code_id)` tuple. Counts at these levels are not interchangeable.
+## Analytic specification and interpretive limits
 
-**Theme coverage.** Count unique interviews and segments associated with a theme. Multi-coded segments contribute to several themes; theme totals therefore cannot be summed to infer unique interviews or segments.
-
-**Platform matrix.** Count distinct segments tagged with each platform/theme combination. This matrix describes coded segments only, not platform use prevalence.
-
-**Co-occurrence.** Count segments assigned both themes in a pair. Co-occurrence is descriptive; it does not establish association, causality or coder agreement.
-
-**Quality controls.** Reject mismatched headers, empty fields, duplicate code assignments, unknown codes, conflicting platform tags within a segment, and additional free-text columns. Source-file SHA-256 hashes make a specific run auditable.
-
-## Interpretation and privacy
-
-Counts help inspect coding consistency and coverage; they do not determine a theme's importance or establish population prevalence. Qualitative interpretation still requires context and contrasting accounts. Co-occurrence is not a test of association or coder agreement. The tool performs no sentiment analysis, topic modeling, or significance tests.
-
-ID-token validation checks format, **not anonymity**: a real name may pass the pattern, and coding metadata can identify someone indirectly. Codebook themes and definitions also accept text. Review real inputs and outputs before sharing; the tool does not detect all personal information or certify safe disclosure.
-
-Only fictional examples are included. Keep participant interviews, transcripts, quotations, contact information, and private NVivo projects out of public repositories unless disclosure is appropriately authorized and reviewed.
-
-For the dissertation research, see [the MSc academic case study](https://ivyhongzhan.github.io/Ivyhongzhan/research/masters/).
+- **Unit definitions.** `interview_id` identifies a pseudonymous narrator; `(interview_id, segment_id)` identifies a distinct coded episode or segment; `(interview_id, segment_id, code_id)` records a code assignment. Counts across these three levels are not interchangeable.
+- **Code-family coverage.** Counts distinct interviews and segments associated with each code family. Multi-coded segments contribute to more than one family, so family totals are non-additive.
+- **Quality controls.** Rejects mismatched headers, empty cells, duplicate assignments, undefined codes, conflicting source tags within the same segment, email-formatted IDs, and extra free-text columns.
+- **Privacy boundary.** Token pattern checks verify ID formatting, not substantive de-identification. Keep raw interview recordings, full Mandarin transcripts, and identifiable group-chat logs out of public repositories.
