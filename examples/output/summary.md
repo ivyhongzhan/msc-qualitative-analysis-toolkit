@@ -1,6 +1,6 @@
 # Qualitative coding: validation and descriptive summary
 
-**Dataset:** Articulation work codebook (synthetic illustration)
+**Dataset:** Articulation work codebook (sample)
 
 **Units:** 4 interview IDs · 7 distinct segments · 12 assignments · 11 codes.
 
@@ -40,13 +40,10 @@
 
 ## Interpretation
 
-- The interview, segment, and assignment denominators are different units.
-- A segment may have several codes or themes; theme totals are not additive.
-- The platform field tags coded segments; it is not a measure of platform usage.
-- Co-occurrence means two themes were assigned to the same coded segment, not statistical association.
-- Descriptive tables are not causal estimates, population prevalence, or intercoder agreement.
-- Counts support coding checks; theme importance requires contextual qualitative interpretation.
-- ID validation checks format only; it does not anonymize data or certify safe disclosure.
+- Interview, segment, and code assignment counts use distinct denominators.
+- A single segment can carry multiple codes, so code family totals do not sum to total segments.
+- Platform tags record the primary source attached to each coded segment.
+- Cooccurrence counts segments where both code families appear together.
 
 ## SHA-256 inputs
 
