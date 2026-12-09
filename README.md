@@ -11,7 +11,7 @@ Python utility for checking qualitative codebooks and episode coding matrices, u
 
 ## Overview
 
-This toolkit accompanies *Making University Policies Actionable Through Collaborative Articulation Work Among Chinese International Students* (under review at *PACM HCI / CSCW*). Deidentified empirical materials from the 15 Mandarin interviews (55 firsthand episodes and 13 cautionary accounts) are archived in [`university-policy-articulation-work`](https://github.com/ivyhongzhan/university-policy-articulation-work).
+This toolkit accompanies *Making Information Actionable Across Platforms, Institutions, and Peer Networks: Articulation Work Among Chinese International Students* (under review at *PACM HCI / CSCW*). Deidentified empirical materials from the 15 Mandarin interviews (55 firsthand episodes and 13 cautionary accounts) are archived in [`university-policy-articulation-work`](https://github.com/ivyhongzhan/university-policy-articulation-work).
 
 `qualitative_audit.py` checks codebook and segment assignment CSVs for schema consistency, duplicate assignments, undefined codes, conflicting source tags, and unexpected transcript text columns, then writes interview and segment coverage tables along with an SVG chart. The `examples/` folder includes a small sample dataset modeled on the three code families (`Source_Allocation`, `Repair_Work`, and `Peer_Articulation`).
 
